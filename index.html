@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -241,7 +242,7 @@ select.form-input option{background:#0f1628;}
 
     <div class="msg-section">
       <div class="msg-title">✦ 命式が示す性格と才能</div>
-      <div class="msg-text" id="js-msg"></div>
+      <div class="msg-text" id="js-msg"></div><div style="position:relative;margin-top:12px;"><div class="msg-text" id="js-msg-blur" style="filter:blur(5px);user-select:none;pointer-events:none;opacity:0.5;"></div><div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 0%,rgba(10,14,26,0.97) 50%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;"><a href="https://lin.ee/XHDFrA8" target="_blank" style="background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));border:1px solid rgba(201,168,76,0.5);border-radius:8px;color:#e8c97a;font-family:Cinzel,serif;font-size:12px;letter-spacing:2px;padding:12px 24px;text-decoration:none;display:inline-block;">✦ 続きをLINEで受け取る（無料）</a></div></div>
     </div>
 
     <div class="trait-section">
@@ -254,7 +255,7 @@ select.form-input option{background:#0f1628;}
       <div class="premium-header">✦ 大運・年運の詳細鑑定 <span class="premium-badge">PREMIUM</span></div>
       <div class="premium-preview">
         <p class="preview-text">10年ごとに訪れる大運の流れと、今年・来年の年運を詳しく解説します。人生の転換期となる時期と、その時にどう動くべきかを具体的に...</p>
-        <div class="premium-overlay"><a href="#" class="unlock-btn">✦ 詳細鑑定を見る（¥500）</a></div>
+        <div class="premium-overlay"><a href="https://lin.ee/XHDFrA8" target="_blank" class="unlock-btn">✦ 詳細鑑定を見る（¥500）</a></div>
       </div>
     </div>
 
@@ -262,7 +263,7 @@ select.form-input option{background:#0f1628;}
       <div class="premium-header">✦ 恋愛・結婚・仕事の詳細命式解読 <span class="premium-badge">PREMIUM</span></div>
       <div class="premium-preview">
         <p class="preview-text">あなたの命式から恋愛パターン・結婚時期・最適な職業を詳細に読み解きます。相性の良い干支・五行タイプと、その人との関わり方を...</p>
-        <div class="premium-overlay"><a href="#" class="unlock-btn">✦ 詳細鑑定を見る（¥500）</a></div>
+        <div class="premium-overlay"><a href="https://lin.ee/XHDFrA8" target="_blank" class="unlock-btn">✦ 詳細鑑定を見る（¥500）</a></div>
       </div>
     </div>
 
@@ -271,7 +272,7 @@ select.form-input option{background:#0f1628;}
       <p class="bundle-desc">四柱推命 ＋ 数秘術 ＋ タロット<br>東洋と西洋の叡智を融合した完全鑑定</p>
       <div class="bundle-price">¥1,980</div>
       <div class="bundle-price-sub">通常 ¥3,000 → 特別価格</div>
-      <button class="bundle-btn">✦ 総合鑑定を申し込む ✦</button>
+      <a href="https://lin.ee/XHDFrA8" target="_blank" class="bundle-btn">✦ 総合鑑定を申し込む ✦</a>
     </div>
 
     <button class="retry-btn" id="js-retry">✦ もう一度鑑定する ✦</button>
@@ -449,7 +450,7 @@ document.getElementById('js-btn').addEventListener('click', function() {
     document.getElementById('js-water-pct').textContent = gogyou.water + '%';
 
     // メッセージ
-    document.getElementById('js-msg').innerHTML = nisshuData.msg.replace(/\n/g, '<br>');
+    var _fullMsg = nisshuData.msg.replace(/\n/g, '<br>'); var _half = Math.floor(_fullMsg.length/2); document.getElementById('js-msg').innerHTML = _fullMsg.substring(0,_half); document.getElementById('js-msg-blur').innerHTML = _fullMsg.substring(_half);
 
     // 特質
     var tagsHtml = '';
