@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四柱推命 | Twinkle Star Oracle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a0e1a;--gold:#c9a84c;--gold2:#e8c97a;--gold3:#f5e0a0;--white:#f0eadc;--red:#e87a7a;--red2:#f5a0a0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background-color:var(--navy);color:var(--white);font-family:'Noto Serif JP',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 20% 30%,rgba(232,122,122,0.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(180,140,60,0.06) 0%,transparent 50%);pointer-events:none;z-index:0;}
+.stars-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle var(--dur,3s) ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2;}50%{opacity:1;}}
+.container{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 20px 80px;}
+
+.header{text-align:center;margin-bottom:50px;}
+.site-name{font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;opacity:0.8;}
+.title{font-family:'Cinzel',serif;font-size:clamp(24px,6vw,36px);color:var(--gold2);letter-spacing:3px;margin-bottom:10px;}
+.subtitle{font-size:13px;color:rgba(240,234,220,0.5);letter-spacing:2px;}
+.divider{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto;}
+
+.card{background:linear-gradient(135deg,rgba(26,32,64,0.9),rgba(15,22,40,0.95));border:1px solid rgba(201,168,76,0.2);border-radius:16px;padding:40px 36px;margin-bottom:24px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.card-title{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;text-align:center;}
+.card-subtitle{font-size:12px;color:rgba(240,234,220,0.4);text-align:center;letter-spacing:1px;margin-bottom:28px;}
+.form-group{margin-bottom:20px;}
+.form-label{display:block;font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:10px;}
+.form-input{width:100%;background:rgba(10,14,26,0.6);border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:14px 18px;color:var(--white);font-family:'Noto Serif JP',serif;font-size:15px;outline:none;transition:border-color 0.3s;}
+.form-input:focus{border-color:var(--gold);}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(0.7) sepia(1) saturate(3) hue-rotate(5deg);cursor:pointer;}
+select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer;}
+select.form-input option{background:#0f1628;}
+.btn{width:100%;padding:16px;background:linear-gradient(135deg,#8a6a20,var(--gold),#8a6a20);background-size:200% 100%;border:none;border-radius:8px;color:var(--navy);font-family:'Cinzel',serif;font-size:14px;font-weight:700;letter-spacing:3px;cursor:pointer;transition:all 0.4s;margin-top:8px;}
+.btn:hover{background-position:100% 0;box-shadow:0 8px 30px rgba(201,168,76,0.35);transform:translateY(-1px);}
+
+/* ローディング */
+.loading{display:none;text-align:center;padding:60px 20px;}
+.loading-symbol{font-size:56px;animation:spin 4s linear infinite;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.loading-text{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);letter-spacing:3px;margin-top:20px;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:0.4;}50%{opacity:1;}}
+
+/* 結果 */
+.result{display:none;}
+
+/* 命式カード */
+.meisei-card{background:linear-gradient(135deg,rgba(30,15,15,0.98),rgba(15,8,8,0.99));border:1px solid rgba(232,122,122,0.3);border-radius:20px;margin-bottom:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.5);}
+.meisei-top{padding:36px;text-align:center;border-bottom:1px solid rgba(232,122,122,0.1);}
+.meisei-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--red);text-transform:uppercase;margin-bottom:16px;opacity:0.7;}
+.meisei-name{font-family:'Cinzel',serif;font-size:clamp(18px,4vw,26px);color:var(--red2);letter-spacing:3px;margin-bottom:6px;}
+.meisei-element{font-size:13px;color:rgba(240,234,220,0.45);letter-spacing:2px;margin-bottom:24px;}
+
+/* 四柱グリッド */
+.four-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(232,122,122,0.08);}
+.pillar{background:rgba(15,8,8,0.98);padding:20px 12px;text-align:center;}
+.pillar-key{font-family:'Cinzel',serif;font-size:9px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;opacity:0.7;}
+.pillar-ten{font-size:24px;color:var(--red2);margin-bottom:4px;font-weight:500;}
+.pillar-chi{font-size:22px;color:var(--gold2);margin-bottom:6px;font-weight:500;}
+.pillar-label{font-size:10px;color:rgba(240,234,220,0.4);line-height:1.4;}
+
+/* 五行バランス */
+.gogyou-section{background:linear-gradient(135deg,rgba(26,32,64,0.9),rgba(15,22,40,0.95));border:1px solid rgba(232,122,122,0.2);border-radius:16px;padding:32px;margin-bottom:16px;}
+.gogyou-title{font-family:'Cinzel',serif;font-size:12px;color:var(--red2);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(232,122,122,0.15);}
+.gogyou-bars{display:flex;flex-direction:column;gap:12px;}
+.gogyou-row{display:flex;align-items:center;gap:12px;}
+.gogyou-name{font-size:13px;color:var(--white);width:24px;text-align:center;flex-shrink:0;}
+.gogyou-kanji{font-size:11px;color:rgba(240,234,220,0.4);width:16px;flex-shrink:0;}
+.gogyou-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden;}
+.gogyou-bar-fill{height:100%;border-radius:4px;transition:width 1.2s ease;}
+.gogyou-pct{font-size:12px;color:rgba(240,234,220,0.5);width:32px;text-align:right;flex-shrink:0;}
+.bar-wood{background:linear-gradient(90deg,#4caf7c,#7ac49c);}
+.bar-fire{background:linear-gradient(90deg,#e87a7a,#f5a0a0);}
+.bar-earth{background:linear-gradient(90deg,#c9a84c,#e8c97a);}
+.bar-metal{background:linear-gradient(90deg,#a0b8d0,#c4d8e8);}
+.bar-water{background:linear-gradient(90deg,#6090c0,#80b0e0);}
+
+/* メッセージ */
+.msg-section{background:linear-gradient(135deg,rgba(26,32,64,0.9),rgba(15,22,40,0.95));border:1px solid rgba(201,168,76,0.2);border-radius:16px;padding:32px;margin-bottom:16px;}
+.msg-title{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(201,168,76,0.15);}
+.msg-text{font-size:14px;line-height:2.2;color:rgba(240,234,220,0.88);}
+
+.trait-section{background:linear-gradient(135deg,rgba(26,32,64,0.9),rgba(15,22,40,0.95));border:1px solid rgba(201,168,76,0.2);border-radius:16px;padding:32px;margin-bottom:16px;}
+.trait-title{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(201,168,76,0.15);}
+.trait-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.trait-tag{background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--gold2);}
+.trait-text{font-size:14px;line-height:2;color:rgba(240,234,220,0.8);}
+
+/* 有料 */
+.premium-block{background:linear-gradient(135deg,rgba(26,32,64,0.9),rgba(15,22,40,0.95));border:1px solid rgba(201,168,76,0.2);border-radius:16px;margin-bottom:16px;overflow:hidden;}
+.premium-header{padding:18px 28px;border-bottom:1px solid rgba(201,168,76,0.1);font-family:'Cinzel',serif;font-size:12px;color:var(--gold);letter-spacing:3px;display:flex;align-items:center;gap:10px;}
+.premium-badge{background:linear-gradient(135deg,var(--gold),#8a6a20);color:var(--navy);font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;}
+.premium-preview{padding:20px 28px;position:relative;min-height:90px;}
+.preview-text{font-size:14px;line-height:2;color:rgba(240,234,220,0.4);filter:blur(4px);user-select:none;pointer-events:none;}
+.premium-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 0%,rgba(10,14,26,0.92) 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;}
+.unlock-btn{background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));border:1px solid rgba(201,168,76,0.5);border-radius:8px;color:var(--gold2);font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;padding:10px 24px;cursor:pointer;text-decoration:none;display:inline-block;}
+
+.bundle{background:linear-gradient(135deg,rgba(100,80,30,0.3),rgba(60,40,10,0.4));border:1px solid rgba(201,168,76,0.4);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px;}
+.bundle-title{font-family:'Cinzel',serif;font-size:15px;color:var(--gold2);letter-spacing:3px;margin-bottom:10px;}
+.bundle-desc{font-size:13px;color:rgba(240,234,220,0.6);line-height:1.9;margin-bottom:20px;}
+.bundle-price{font-family:'Cinzel',serif;font-size:24px;color:var(--gold);margin-bottom:4px;}
+.bundle-price-sub{font-size:12px;color:rgba(240,234,220,0.4);margin-bottom:20px;}
+.bundle-btn{background:linear-gradient(135deg,#8a6a20,var(--gold),#8a6a20);border:none;border-radius:8px;color:var(--navy);font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:2px;padding:14px 36px;cursor:pointer;}
+
+.retry-btn{width:100%;padding:13px;background:transparent;border:1px solid rgba(201,168,76,0.2);border-radius:8px;color:var(--gold);font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;cursor:pointer;margin-bottom:20px;}
+
+.footer{text-align:center;margin-top:60px;padding-top:30px;border-top:1px solid rgba(201,168,76,0.1);}
+.footer-logo{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:4px;opacity:0.5;margin-bottom:8px;}
+.footer-text{font-size:11px;color:rgba(240,234,220,0.25);}
+
+@media(max-width:480px){
+  .card,.msg-section,.trait-section,.gogyou-section,.bundle{padding:24px 18px;}
+  .meisei-top{padding:24px 16px;}
+  .pillar{padding:16px 8px;}
+  .pillar-ten,.pillar-chi{font-size:18px;}
+  .premium-header,.premium-preview{padding-left:18px;padding-right:18px;}
+}
+</style>
+</head>
+<body>
+<div class="stars-bg" id="js-stars"></div>
+<div class="container">
+
+  <header class="header">
+    <div class="site-name">✦ Twinkle Star Oracle ✦</div>
+    <h1 class="title">四柱推命</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Four Pillars of Destiny</p>
+  </header>
+
+  <div id="js-form">
+    <div class="card">
+      <div class="card-title">✦ 生年月日時を入力 ✦</div>
+      <div class="card-subtitle">より正確な鑑定のため生まれた時間もお聞きします</div>
+      <div class="form-group">
+        <label class="form-label">お名前</label>
+        <input id="js-name" type="text" class="form-input" placeholder="例：さくら" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">生年月日</label>
+        <input id="js-birth" type="date" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">生まれた時間（わからない場合は「不明」）</label>
+        <select id="js-hour" class="form-input">
+          <option value="-1">不明</option>
+          <option value="0">子の刻（23:00〜1:00）</option>
+          <option value="1">丑の刻（1:00〜3:00）</option>
+          <option value="2">寅の刻（3:00〜5:00）</option>
+          <option value="3">卯の刻（5:00〜7:00）</option>
+          <option value="4">辰の刻（7:00〜9:00）</option>
+          <option value="5">巳の刻（9:00〜11:00）</option>
+          <option value="6">午の刻（11:00〜13:00）</option>
+          <option value="7">未の刻（13:00〜15:00）</option>
+          <option value="8">申の刻（15:00〜17:00）</option>
+          <option value="9">酉の刻（17:00〜19:00）</option>
+          <option value="10">戌の刻（19:00〜21:00）</option>
+          <option value="11">亥の刻（21:00〜23:00）</option>
+        </select>
+      </div>
+      <button class="btn" id="js-btn">✦ 命式を鑑定する ✦</button>
+    </div>
+  </div>
+
+  <div class="loading" id="js-loading">
+    <div class="loading-symbol">☯</div>
+    <div class="loading-text">天地の気を読み解いています…</div>
+  </div>
+
+  <div class="result" id="js-result">
+
+    <div class="meisei-card">
+      <div class="meisei-top">
+        <div class="meisei-label">Your Four Pillars</div>
+        <div class="meisei-name" id="js-nisshu"></div>
+        <div class="meisei-element" id="js-element"></div>
+      </div>
+      <div class="four-pillars">
+        <div class="pillar">
+          <div class="pillar-key">年柱</div>
+          <div class="pillar-ten" id="js-y-ten"></div>
+          <div class="pillar-chi" id="js-y-chi"></div>
+          <div class="pillar-label" id="js-y-label"></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-key">月柱</div>
+          <div class="pillar-ten" id="js-m-ten"></div>
+          <div class="pillar-chi" id="js-m-chi"></div>
+          <div class="pillar-label" id="js-m-label"></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-key">日柱</div>
+          <div class="pillar-ten" id="js-d-ten"></div>
+          <div class="pillar-chi" id="js-d-chi"></div>
+          <div class="pillar-label" id="js-d-label"></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-key">時柱</div>
+          <div class="pillar-ten" id="js-h-ten"></div>
+          <div class="pillar-chi" id="js-h-chi"></div>
+          <div class="pillar-label" id="js-h-label"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gogyou-section">
+      <div class="gogyou-title">✦ 五行バランス</div>
+      <div class="gogyou-bars">
+        <div class="gogyou-row">
+          <div class="gogyou-name">🌿</div>
+          <div class="gogyou-kanji">木</div>
+          <div class="gogyou-bar-wrap"><div class="gogyou-bar-fill bar-wood" id="js-wood-bar" style="width:0%"></div></div>
+          <div class="gogyou-pct" id="js-wood-pct"></div>
+        </div>
+        <div class="gogyou-row">
+          <div class="gogyou-name">🔥</div>
+          <div class="gogyou-kanji">火</div>
+          <div class="gogyou-bar-wrap"><div class="gogyou-bar-fill bar-fire" id="js-fire-bar" style="width:0%"></div></div>
+          <div class="gogyou-pct" id="js-fire-pct"></div>
+        </div>
+        <div class="gogyou-row">
+          <div class="gogyou-name">🌍</div>
+          <div class="gogyou-kanji">土</div>
+          <div class="gogyou-bar-wrap"><div class="gogyou-bar-fill bar-earth" id="js-earth-bar" style="width:0%"></div></div>
+          <div class="gogyou-pct" id="js-earth-pct"></div>
+        </div>
+        <div class="gogyou-row">
+          <div class="gogyou-name">⚙️</div>
+          <div class="gogyou-kanji">金</div>
+          <div class="gogyou-bar-wrap"><div class="gogyou-bar-fill bar-metal" id="js-metal-bar" style="width:0%"></div></div>
+          <div class="gogyou-pct" id="js-metal-pct"></div>
+        </div>
+        <div class="gogyou-row">
+          <div class="gogyou-name">💧</div>
+          <div class="gogyou-kanji">水</div>
+          <div class="gogyou-bar-wrap"><div class="gogyou-bar-fill bar-water" id="js-water-bar" style="width:0%"></div></div>
+          <div class="gogyou-pct" id="js-water-pct"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="msg-section">
+      <div class="msg-title">✦ 命式が示す性格と才能</div>
+      <div class="msg-text" id="js-msg"></div>
+    </div>
+
+    <div class="trait-section">
+      <div class="trait-title">✦ あなたの特質</div>
+      <div class="trait-tags" id="js-tags"></div>
+      <div class="trait-text" id="js-trait"></div>
+    </div>
+
+    <div class="premium-block">
+      <div class="premium-header">✦ 大運・年運の詳細鑑定 <span class="premium-badge">PREMIUM</span></div>
+      <div class="premium-preview">
+        <p class="preview-text">10年ごとに訪れる大運の流れと、今年・来年の年運を詳しく解説します。人生の転換期となる時期と、その時にどう動くべきかを具体的に...</p>
+        <div class="premium-overlay"><a href="#" class="unlock-btn">✦ 詳細鑑定を見る（¥500）</a></div>
+      </div>
+    </div>
+
+    <div class="premium-block">
+      <div class="premium-header">✦ 恋愛・結婚・仕事の詳細命式解読 <span class="premium-badge">PREMIUM</span></div>
+      <div class="premium-preview">
+        <p class="preview-text">あなたの命式から恋愛パターン・結婚時期・最適な職業を詳細に読み解きます。相性の良い干支・五行タイプと、その人との関わり方を...</p>
+        <div class="premium-overlay"><a href="#" class="unlock-btn">✦ 詳細鑑定を見る（¥500）</a></div>
+      </div>
+    </div>
+
+    <div class="bundle">
+      <div class="bundle-title">✦ 総合鑑定パック ✦</div>
+      <p class="bundle-desc">四柱推命 ＋ 数秘術 ＋ タロット<br>東洋と西洋の叡智を融合した完全鑑定</p>
+      <div class="bundle-price">¥1,980</div>
+      <div class="bundle-price-sub">通常 ¥3,000 → 特別価格</div>
+      <button class="bundle-btn">✦ 総合鑑定を申し込む ✦</button>
+    </div>
+
+    <button class="retry-btn" id="js-retry">✦ もう一度鑑定する ✦</button>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">✦ TWINKLE STAR ORACLE ✦</div>
+    <p class="footer-text">© 2024 Twinkle Lab. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+// 星生成
+var starsEl = document.getElementById('js-stars');
+for (var i = 0; i < 80; i++) {
+  var s = document.createElement('div');
+  s.className = 'star';
+  var sz = Math.random() * 2 + 0.5;
+  s.style.width = sz + 'px';
+  s.style.height = sz + 'px';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.setProperty('--dur', (Math.random() * 4 + 2) + 's');
+  s.style.animationDelay = Math.random() * 4 + 's';
+  s.style.opacity = Math.random() * 0.4 + 0.1;
+  starsEl.appendChild(s);
+}
+
+// 十干・十二支データ
+var JIKKAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var JUNISHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+
+// 十干の五行
+var JIKKAN_GOGYOU = ['木','木','火','火','土','土','金','金','水','水'];
+// 十二支の五行
+var JUNISHI_GOGYOU = ['水','土','木','木','土','火','火','土','金','金','土','水'];
+
+// 日干（日主）別の性格データ
+var NISSHU_DATA = {
+  '甲':{name:'甲木（こうもく）',element:'木の陽気・大樹の如く',msg:'あなたの日干は「甲」。真っ直ぐに天へと伸びる大樹のエネルギーを持っています。強い向上心と正義感、リーダーシップが天性の才能です。一度決めた目標に向かって真っ直ぐに進む力は誰にも負けません。\n\n人の上に立つことを天命とされており、周囲を引っ張るパワーがあります。ただし融通が利かない頑固さが出ることも。柔軟さを身につけることで才能が最大限に開花します。誠実で正直な性格は多くの人から信頼され、長期的に安定した人間関係を築けます。',traits:['強いリーダーシップ','高い向上心と正義感','誠実で真っ直ぐな性格','目標達成への強い意志']},
+  '乙':{name:'乙木（おつもく）',element:'木の陰気・花草の如く',msg:'あなたの日干は「乙」。しなやかに風に揺れる草花のエネルギーを持っています。柔軟性と適応力が高く、どんな環境にも馴染める社交的な才能があります。\n\n見た目は柔らかくても内側は強く、粘り強さで困難を乗り越えます。美的センスと芸術的才能に恵まれており、人を喜ばせることが得意です。繊細な感受性で人の気持ちを敏感に読み取り、場の空気を和ませる力があります。人脈を通じて大きなチャンスが訪れやすいタイプです。',traits:['高い適応力と柔軟性','優れた美的センス','繊細な感受性','人脈を活かす才能']},
+  '丙':{name:'丙火（へいか）',element:'火の陽気・太陽の如く',msg:'あなたの日干は「丙」。万物を照らす太陽のように明るく温かいエネルギーを持っています。誰とでも打ち解けられる社交性と、その場を明るくする天性の魅力があります。\n\n正直で裏表がなく、人から愛される純粋な性格です。行動力があり、思い立ったらすぐに動く積極性が成功を引き寄せます。多くの人を惹きつけるカリスマ性があり、表舞台で活躍することに向いています。熱しやすく冷めやすい面があるため、継続力を意識することが大切です。',traits:['太陽のような明るさ','卓越した社交性','行動力と積極性','人を惹きつけるカリスマ']},
+  '丁':{name:'丁火（ていか）',element:'火の陰気・灯火の如く',msg:'あなたの日干は「丁」。暗闇を静かに照らすろうそくの炎のように、繊細で深い知性と温かさを持っています。表面は穏やかでも内側に強い情熱と信念を秘めています。\n\n集中力が高く、一つのことを深く掘り下げる才能があります。芸術・文化・精神的な分野で特に才能を発揮します。思いやり深く、困っている人を放っておけない優しい性格です。特定の人との深い絆を大切にし、長く続く信頼関係を築く力があります。',traits:['深い集中力と知性','繊細で豊かな感受性','強い内なる情熱','深い人間関係を築く力']},
+  '戊':{name:'戊土（ぼど）',element:'土の陽気・大山の如く',msg:'あなたの日干は「戊」。どっしりとした大山のように安定感と包容力があります。信頼性が高く、周囲から頼られる存在です。揺るぎない安定感が最大の強みです。\n\n責任感が強く、任された仕事を最後までやり遂げる粘り強さがあります。広い視野で物事を見渡し、長期的な視点で計画を立てる才能があります。感情を表に出すことは少ないですが、内側に深い愛情と思いやりを持っています。多くの人の支えとなる大きな器を持っています。',traits:['揺るぎない安定感','高い責任感と誠実さ','広い視野と包容力','長期的な計画力']},
+  '己':{name:'己土（きど）',element:'土の陰気・田畑の如く',msg:'あなたの日干は「己」。豊かな田畑のように、周囲を育み実らせる力を持っています。細やかな気配りと面倒見の良さで、多くの人から慕われます。\n\n勤勉で着実に努力を積み重ねる姿勢が信頼を生みます。柔軟な思考と協調性が高く、チームの中でなくてはならない存在になります。物事を深く考えてから行動する慎重さも持ち合わせています。地道な積み重ねが大きな実りとなる、堅実な成功を手にするタイプです。',traits:['細やかな気配りと思いやり','勤勉で着実な努力','高い協調性','慎重で堅実な判断力']},
+  '庚':{name:'庚金（こうきん）',element:'金の陽気・刀剣の如く',msg:'あなたの日干は「庚」。鋭く磨かれた刀剣のような、明快さと潔さを持っています。判断力が鋭く、白黒はっきりつける明確さが強みです。\n\n強い意志と実行力で、困難にも正面から立ち向かいます。正義感が強く、不正や曖昧さを嫌う真っ直ぐな性格です。競争心が高く、目標に向かって妥協しない精神力があります。時に厳しすぎる面があるため、優しさと柔軟性を加えることで人間関係がさらに豊かになります。',traits:['鋭い判断力と決断力','強い意志と実行力','明快で正義感が強い','高い競争心と精神力']},
+  '辛':{name:'辛金（しんきん）',element:'金の陰気・宝石の如く',msg:'あなたの日干は「辛」。磨かれた宝石のように、洗練された美意識と繊細さを持っています。美的センスが高く、細部まで丁寧に仕上げる完璧主義者です。\n\n鋭い観察眼と分析力があり、問題の本質を見抜く力があります。礼儀正しく品位があり、周囲から一目置かれる存在です。内向きな傾向があるため、自分の才能を積極的に表現することで大きな成果が生まれます。繊細な感受性が芸術・美容・デザイン分野での才能を開花させます。',traits:['洗練された美意識','鋭い観察眼と分析力','完璧を追求する丁寧さ','礼儀と品位の高さ']},
+  '壬':{name:'壬水（じんすい）',element:'水の陽気・大海の如く',msg:'あなたの日干は「壬」。広大な大海のように、深い知性と広い心を持っています。頭の回転が速く、多くの情報を処理する知的な才能があります。\n\n大きな視野で物事を見渡し、斬新なアイデアを生み出す創造力があります。自由を愛し、型にはまらない独自の発想が強みです。社交的で人の話をよく聞き、多様な人々と関わる力があります。感情の起伏が大きいことがあるため、内なる安定を意識することが大切です。',traits:['深い知性と洞察力','広大な包容力','斬新な創造力','優れた社交性']},
+  '癸':{name:'癸水（きすい）',element:'水の陰気・雨露の如く',msg:'あなたの日干は「癸」。静かに大地を潤す雨露のように、繊細で深い感受性と知性を持っています。直感力が高く、目に見えないものを感じ取る霊的な感性があります。\n\n思慮深く、物事を深く考えてから行動する慎重さがあります。芸術・音楽・文学など感性を活かす分野で特に才能を発揮します。思いやりが深く、人の痛みを自分のことのように感じる共感力があります。神秘的な魅力があり、多くの人を惹きつける不思議な存在感を放っています。',traits:['鋭い直感と霊的感性','深い思慮と慎重さ','豊かな芸術的才能','深い共感力と思いやり']},
+};
+
+// 干支計算
+function getKanshi(year, month, day) {
+  // 年柱（簡易計算：1924年が甲子年）
+  var yearBase = year - 1924;
+  var yearTen = ((yearBase % 10) + 10) % 10;
+  var yearChi = ((yearBase % 12) + 12) % 12;
+
+  // 月柱（節入り簡易計算）
+  var monthOffset = [2,3,4,5,6,7,8,9,10,11,0,1];
+  var mIdx = monthOffset[month - 1];
+  var monthTenBase = (yearTen % 5) * 2 + mIdx;
+  var monthTen = monthTenBase % 10;
+  var monthChi = (mIdx + 2) % 12;
+
+  // 日柱（ユリウス日から計算）
+  var a = Math.floor((14 - month) / 12);
+  var y = year - a;
+  var m2 = month + 12 * a - 2;
+  var jd = day + Math.floor((153 * m2 + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  var dayBase = jd - 2405750;
+  var dayTen = ((dayBase % 10) + 10) % 10;
+  var dayChi = ((dayBase % 12) + 12) % 12;
+
+  // 時柱
+  var hourTen = -1;
+  var hourChi = -1;
+  var hourIdx = parseInt(document.getElementById('js-hour').value);
+  if (hourIdx >= 0) {
+    var hourTenBase = (dayTen % 5) * 2 + hourIdx;
+    hourTen = hourTenBase % 10;
+    hourChi = hourIdx % 12;
+  }
+
+  return {
+    year: { ten: yearTen, chi: yearChi },
+    month: { ten: monthTen, chi: monthChi },
+    day: { ten: dayTen, chi: dayChi },
+    hour: { ten: hourTen, chi: hourChi }
+  };
+}
+
+function calcGogyou(kanshi) {
+  var counts = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+  var gogyouMap = { '木': 'wood', '火': 'fire', '土': 'earth', '金': 'metal', '水': 'water' };
+
+  function add(tenIdx, chiIdx) {
+    if (tenIdx >= 0) { var g = gogyouMap[JIKKAN_GOGYOU[tenIdx]]; if (g) counts[g]++; }
+    if (chiIdx >= 0) { var g2 = gogyouMap[JUNISHI_GOGYOU[chiIdx]]; if (g2) counts[g2]++; }
+  }
+
+  add(kanshi.year.ten, kanshi.year.chi);
+  add(kanshi.month.ten, kanshi.month.chi);
+  add(kanshi.day.ten, kanshi.day.chi);
+  if (kanshi.hour.ten >= 0) add(kanshi.hour.ten, kanshi.hour.chi);
+
+  var total = counts.wood + counts.fire + counts.earth + counts.metal + counts.water;
+  if (total === 0) total = 1;
+
+  return {
+    wood: Math.round(counts.wood / total * 100),
+    fire: Math.round(counts.fire / total * 100),
+    earth: Math.round(counts.earth / total * 100),
+    metal: Math.round(counts.metal / total * 100),
+    water: Math.round(counts.water / total * 100),
+  };
+}
+
+document.getElementById('js-btn').addEventListener('click', function() {
+  var birth = document.getElementById('js-birth').value;
+  if (!birth) { alert('生年月日を入力してください'); return; }
+
+  document.getElementById('js-form').style.display = 'none';
+  document.getElementById('js-loading').style.display = 'block';
+  document.getElementById('js-result').style.display = 'none';
+
+  setTimeout(function() {
+    var parts = birth.split('-');
+    var year = parseInt(parts[0]);
+    var month = parseInt(parts[1]);
+    var day = parseInt(parts[2]);
+
+    var kanshi = getKanshi(year, month, day);
+    var gogyou = calcGogyou(kanshi);
+    var nisshuKey = JIKKAN[kanshi.day.ten];
+    var nisshuData = NISSHU_DATA[nisshuKey] || NISSHU_DATA['甲'];
+
+    // 命式表示
+    document.getElementById('js-nisshu').textContent = '日干：' + nisshuKey + '（' + nisshuData.name + '）';
+    document.getElementById('js-element').textContent = nisshuData.element;
+
+    document.getElementById('js-y-ten').textContent = JIKKAN[kanshi.year.ten];
+    document.getElementById('js-y-chi').textContent = JUNISHI[kanshi.year.chi];
+    document.getElementById('js-y-label').textContent = JIKKAN[kanshi.year.ten] + JUNISHI[kanshi.year.chi] + '年';
+
+    document.getElementById('js-m-ten').textContent = JIKKAN[kanshi.month.ten];
+    document.getElementById('js-m-chi').textContent = JUNISHI[kanshi.month.chi];
+    document.getElementById('js-m-label').textContent = JIKKAN[kanshi.month.ten] + JUNISHI[kanshi.month.chi] + '月';
+
+    document.getElementById('js-d-ten').textContent = JIKKAN[kanshi.day.ten];
+    document.getElementById('js-d-chi').textContent = JUNISHI[kanshi.day.chi];
+    document.getElementById('js-d-label').textContent = JIKKAN[kanshi.day.ten] + JUNISHI[kanshi.day.chi] + '日';
+
+    if (kanshi.hour.ten >= 0) {
+      document.getElementById('js-h-ten').textContent = JIKKAN[kanshi.hour.ten];
+      document.getElementById('js-h-chi').textContent = JUNISHI[kanshi.hour.chi];
+      document.getElementById('js-h-label').textContent = JIKKAN[kanshi.hour.ten] + JUNISHI[kanshi.hour.chi] + '時';
+    } else {
+      document.getElementById('js-h-ten').textContent = '―';
+      document.getElementById('js-h-chi').textContent = '―';
+      document.getElementById('js-h-label').textContent = '時刻不明';
+    }
+
+    // 五行バランス
+    document.getElementById('js-wood-bar').style.width = gogyou.wood + '%';
+    document.getElementById('js-wood-pct').textContent = gogyou.wood + '%';
+    document.getElementById('js-fire-bar').style.width = gogyou.fire + '%';
+    document.getElementById('js-fire-pct').textContent = gogyou.fire + '%';
+    document.getElementById('js-earth-bar').style.width = gogyou.earth + '%';
+    document.getElementById('js-earth-pct').textContent = gogyou.earth + '%';
+    document.getElementById('js-metal-bar').style.width = gogyou.metal + '%';
+    document.getElementById('js-metal-pct').textContent = gogyou.metal + '%';
+    document.getElementById('js-water-bar').style.width = gogyou.water + '%';
+    document.getElementById('js-water-pct').textContent = gogyou.water + '%';
+
+    // メッセージ
+    document.getElementById('js-msg').innerHTML = nisshuData.msg.replace(/\n/g, '<br>');
+
+    // 特質
+    var tagsHtml = '';
+    for (var i = 0; i < nisshuData.traits.length; i++) {
+      tagsHtml += '<span class="trait-tag">' + nisshuData.traits[i] + '</span>';
+    }
+    document.getElementById('js-tags').innerHTML = tagsHtml;
+
+    // 五行バランスコメント
+    var dominant = 'wood';
+    var domVal = gogyou.wood;
+    if (gogyou.fire > domVal) { dominant = 'fire'; domVal = gogyou.fire; }
+    if (gogyou.earth > domVal) { dominant = 'earth'; domVal = gogyou.earth; }
+    if (gogyou.metal > domVal) { dominant = 'metal'; domVal = gogyou.metal; }
+    if (gogyou.water > domVal) { dominant = 'water'; domVal = gogyou.water; }
+
+    var gogyouMsgs = {
+      wood:'あなたの命式には木の気が強く流れています。木のように上へ上へと伸びていく成長志向と、新しいことへの挑戦力が際立っています。創造力と行動力を活かして、積極的に物事を推進していくことで運気が高まります。',
+      fire:'あなたの命式には火の気が強く流れています。情熱と明るさ、周囲を照らすエネルギーに満ちています。人を引きつける魅力と行動力で、表舞台での活躍が期待できます。',
+      earth:'あなたの命式には土の気が強く流れています。安定感と包容力、誠実さが際立っています。地道な努力と信頼の積み重ねが、大きな実りをもたらします。',
+      metal:'あなたの命式には金の気が強く流れています。鋭い判断力と完璧を追求する精神が際立っています。高い基準を持ち、質にこだわる姿勢が成功への道を開きます。',
+      water:'あなたの命式には水の気が強く流れています。深い知性と柔軟な適応力、豊かな感受性が際立っています。流れるように状況に対応し、多様な才能を開花させます。',
+    };
+    document.getElementById('js-trait').textContent = gogyouMsgs[dominant];
+
+    document.getElementById('js-loading').style.display = 'none';
+    document.getElementById('js-result').style.display = 'block';
+    window.scrollTo(0, 0);
+  }, 2500);
+});
+
+document.getElementById('js-retry').addEventListener('click', function() {
+  document.getElementById('js-result').style.display = 'none';
+  document.getElementById('js-form').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
