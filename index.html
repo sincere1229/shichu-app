@@ -13,7 +13,7 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
 .stars-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
 .star{position:absolute;background:white;border-radius:50%;animation:twinkle var(--dur,3s) ease-in-out infinite;}
 @keyframes twinkle{0%,100%{opacity:0.2;}50%{opacity:1;}}
-.container{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 20px 80px;}
+.container{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 20px 40px;}
 
 .header{text-align:center;margin-bottom:50px;}
 .site-name{font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;opacity:0.8;}
@@ -42,19 +42,15 @@ select.form-input option{background:#0f1628;}
 
 .result{display:none;}
 
-/* 命式カード */
 .meisei-card{background:linear-gradient(135deg,rgba(30,15,15,0.98),rgba(15,8,8,0.99));border:1px solid rgba(232,122,122,0.3);border-radius:20px;margin-bottom:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.5);}
 .meisei-top{padding:36px;text-align:center;border-bottom:1px solid rgba(232,122,122,0.1);}
 .meisei-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--red);text-transform:uppercase;margin-bottom:16px;opacity:0.7;}
 .meisei-name{font-family:'Cinzel',serif;font-size:clamp(18px,4vw,26px);color:var(--red2);letter-spacing:3px;margin-bottom:6px;}
 .meisei-element{font-size:13px;color:rgba(240,234,220,0.45);letter-spacing:2px;margin-bottom:24px;}
-
-/* ⑥ 感情表現バナー */
 .destiny-banner{background:linear-gradient(135deg,rgba(232,122,122,0.12),rgba(200,60,60,0.05));border:2px solid rgba(232,122,122,0.4);border-radius:14px;padding:20px;text-align:center;margin-bottom:20px;}
 .destiny-label{font-family:'Cinzel',serif;font-size:10px;color:var(--red2);letter-spacing:3px;margin-bottom:8px;opacity:0.8;}
 .destiny-text{font-size:15px;color:var(--gold3);font-weight:600;line-height:1.7;letter-spacing:1px;}
 
-/* 四柱グリッド */
 .four-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(232,122,122,0.08);}
 .pillar{background:rgba(15,8,8,0.98);padding:20px 12px;text-align:center;}
 .pillar-key{font-family:'Cinzel',serif;font-size:9px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;opacity:0.7;}
@@ -62,7 +58,6 @@ select.form-input option{background:#0f1628;}
 .pillar-chi{font-size:22px;color:var(--gold2);margin-bottom:6px;font-weight:500;}
 .pillar-label{font-size:10px;color:rgba(240,234,220,0.4);line-height:1.4;}
 
-/* 五行バランス */
 .gogyou-section{background:linear-gradient(135deg,rgba(26,32,64,0.9),rgba(15,22,40,0.95));border:1px solid rgba(232,122,122,0.2);border-radius:16px;padding:32px;margin-bottom:16px;}
 .gogyou-title{font-family:'Cinzel',serif;font-size:12px;color:var(--red2);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(232,122,122,0.15);}
 .gogyou-bars{display:flex;flex-direction:column;gap:12px;}
@@ -88,47 +83,34 @@ select.form-input option{background:#0f1628;}
 .trait-tag{background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--gold2);}
 .trait-text{font-size:14px;line-height:2;color:rgba(240,234,220,0.8);}
 
-/* ② 未来予測バナー */
-.future-banner{background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.04));border:2px solid rgba(201,168,76,0.45);border-radius:16px;padding:20px;text-align:center;margin-bottom:20px;}
-.future-label{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:4px;margin-bottom:10px;opacity:0.8;}
-.future-items{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;}
-.future-item{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:10px;padding:12px 8px;text-align:center;}
-.future-item-icon{font-size:18px;margin-bottom:4px;}
-.future-item-text{font-size:11px;color:rgba(240,234,220,0.8);line-height:1.5;}
+/* ★ 手相ナッジ */
+.teso-nudge{background:linear-gradient(135deg,rgba(232,160,192,0.12),rgba(180,100,160,0.06));border:1px solid rgba(232,160,192,0.25);border-radius:16px;padding:24px;margin-bottom:20px;text-align:center;}
+.teso-nudge-title{font-size:14px;color:rgba(240,234,220,0.9);font-weight:600;margin-bottom:10px;line-height:1.7;}
+.teso-nudge-body{font-size:12px;color:rgba(240,234,220,0.6);line-height:2;margin-bottom:16px;}
+.teso-nudge-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#06c755,#04a844);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;padding:14px 28px;text-decoration:none;transition:all 0.2s;}
+.teso-nudge-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(6,199,85,0.4);}
 
-/* 有料ブロック */
-.premium-block{background:linear-gradient(135deg,rgba(26,32,64,0.9),rgba(15,22,40,0.95));border:1px solid rgba(201,168,76,0.2);border-radius:16px;margin-bottom:16px;overflow:hidden;}
-.premium-header{padding:18px 28px;border-bottom:1px solid rgba(201,168,76,0.1);font-family:'Cinzel',serif;font-size:12px;color:var(--gold);letter-spacing:3px;display:flex;align-items:center;gap:10px;}
-.premium-badge{background:linear-gradient(135deg,var(--gold),#8a6a20);color:var(--navy);font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;}
-.premium-preview{padding:20px 28px;position:relative;min-height:100px;}
-.preview-text{font-size:14px;line-height:2;color:rgba(240,234,220,0.4);filter:blur(5px);user-select:none;pointer-events:none;}
-.premium-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 0%,rgba(10,14,26,0.97) 45%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;}
-/* ③ CTA文言変更 */
-.unlock-btn{background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));border:1px solid rgba(201,168,76,0.5);border-radius:8px;color:var(--gold2);font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;padding:10px 24px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.3s;}
-.unlock-btn:hover{background:rgba(201,168,76,0.2);transform:translateY(-1px);}
+/* LINE導線 */
+.line-block{background:linear-gradient(135deg,rgba(0,185,0,0.12),rgba(0,150,0,0.08));border:1px solid rgba(0,200,100,0.3);border-radius:16px;padding:24px;margin-bottom:20px;text-align:center;}
+.line-block-title{font-size:13px;color:rgba(240,234,220,0.7);line-height:1.8;margin-bottom:14px;}
+.line-block-title strong{color:#4ede88;display:block;font-size:15px;margin-bottom:4px;}
+.line-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#06c755,#04a844);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;padding:14px 28px;text-decoration:none;transition:all 0.2s;}
+.line-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(6,199,85,0.4);}
 
-/* 2択CTA */
-.two-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
-.cta-pay{display:flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.06));border:1px solid rgba(201,168,76,0.5);border-radius:12px;padding:16px 10px;text-decoration:none;transition:all 0.3s;text-align:center;}
-.cta-pay:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,0.25);}
-.cta-line{display:flex;flex-direction:column;align-items:center;background:transparent;border:1px solid rgba(240,234,220,0.12);border-radius:12px;padding:16px 10px;text-decoration:none;transition:all 0.3s;text-align:center;}
-.cta-line:hover{border-color:rgba(201,168,76,0.3);}
-
-/* 回遊 */
-.rec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-.rec-card{background:rgba(10,14,26,0.5);border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:14px 10px;text-align:center;text-decoration:none;transition:all 0.3s;display:block;}
-.rec-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-2px);}
-
+/* ★ AI総合鑑定（統一版） */
 .bundle{background:linear-gradient(135deg,rgba(100,80,30,0.3),rgba(60,40,10,0.4));border:1px solid rgba(201,168,76,0.4);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px;}
-.bundle-title{font-family:'Cinzel',serif;font-size:15px;color:var(--gold2);letter-spacing:3px;margin-bottom:10px;}
-.bundle-desc{font-size:13px;color:rgba(240,234,220,0.6);line-height:1.9;margin-bottom:20px;}
-.bundle-price{font-family:'Cinzel',serif;font-size:28px;color:var(--gold);margin-bottom:4px;}
-.bundle-price-sub{font-size:12px;color:rgba(240,234,220,0.4);margin-bottom:20px;}
+.bundle-label{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;opacity:0.8;}
+.bundle-title{font-family:'Cinzel',serif;font-size:16px;color:var(--gold2);letter-spacing:2px;margin-bottom:10px;}
+.bundle-desc{font-size:13px;color:rgba(240,234,220,0.7);line-height:1.9;margin-bottom:16px;}
+.bundle-price-orig{font-size:12px;color:rgba(240,234,220,0.4);text-decoration:line-through;margin-bottom:4px;}
+.bundle-price{font-family:'Cinzel',serif;font-size:30px;color:var(--gold);margin-bottom:4px;}
+.bundle-price-sub{font-size:11px;color:rgba(240,234,220,0.4);margin-bottom:20px;}
 .bundle-btn{display:inline-block;background:linear-gradient(135deg,#8a6a20,var(--gold),#8a6a20);border:none;border-radius:8px;color:var(--navy);font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:2px;padding:14px 36px;cursor:pointer;text-decoration:none;transition:all 0.3s;}
 .bundle-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,0.3);}
 
-/* ① LINE導線（最下部） */
-.line-section{background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:14px;padding:20px;text-align:center;margin-bottom:20px;}
+.rec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.rec-card{background:rgba(10,14,26,0.5);border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:14px 10px;text-align:center;text-decoration:none;transition:all 0.3s;display:block;}
+.rec-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-2px);}
 
 .retry-btn{width:100%;padding:13px;background:transparent;border:1px solid rgba(201,168,76,0.2);border-radius:8px;color:var(--gold);font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;cursor:pointer;margin-bottom:20px;}
 
@@ -141,14 +123,10 @@ select.form-input option{background:#0f1628;}
   .meisei-top{padding:24px 16px;}
   .pillar{padding:16px 8px;}
   .pillar-ten,.pillar-chi{font-size:18px;}
-  .premium-header,.premium-preview{padding-left:18px;padding-right:18px;}
-  .two-cta{grid-template-columns:1fr;}
-  .future-items{grid-template-columns:1fr;}
 }
 </style>
 </head>
 <body>
-<!-- ヘッダー -->
 <div style="position:sticky;top:0;z-index:1000;background:linear-gradient(135deg,rgba(10,14,26,0.97),rgba(15,20,40,0.98));border-bottom:1px solid rgba(201,168,76,0.2);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;">
   <a href="https://twinkle-lab.jp/star" style="font-size:12px;color:rgba(201,168,76,0.7);text-decoration:none;letter-spacing:1px;">← ポータルに戻る</a>
   <div style="font-family:Cinzel,serif;font-size:12px;color:#c9a84c;letter-spacing:2px;text-align:center;">✦ Twinkle Star Oracle ✦</div>
@@ -206,7 +184,7 @@ select.form-input option{background:#0f1628;}
 
   <div class="result" id="js-result">
 
-    <!-- 命式カード（上部LINEは削除） -->
+    <!-- 命式カード -->
     <div class="meisei-card">
       <div class="meisei-top">
         <div class="meisei-label">Your Four Pillars</div>
@@ -214,34 +192,14 @@ select.form-input option{background:#0f1628;}
         <div class="meisei-element" id="js-element"></div>
       </div>
       <div class="four-pillars">
-        <div class="pillar">
-          <div class="pillar-key">年柱</div>
-          <div class="pillar-ten" id="js-y-ten"></div>
-          <div class="pillar-chi" id="js-y-chi"></div>
-          <div class="pillar-label" id="js-y-label"></div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-key">月柱</div>
-          <div class="pillar-ten" id="js-m-ten"></div>
-          <div class="pillar-chi" id="js-m-chi"></div>
-          <div class="pillar-label" id="js-m-label"></div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-key">日柱</div>
-          <div class="pillar-ten" id="js-d-ten"></div>
-          <div class="pillar-chi" id="js-d-chi"></div>
-          <div class="pillar-label" id="js-d-label"></div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-key">時柱</div>
-          <div class="pillar-ten" id="js-h-ten"></div>
-          <div class="pillar-chi" id="js-h-chi"></div>
-          <div class="pillar-label" id="js-h-label"></div>
-        </div>
+        <div class="pillar"><div class="pillar-key">年柱</div><div class="pillar-ten" id="js-y-ten"></div><div class="pillar-chi" id="js-y-chi"></div><div class="pillar-label" id="js-y-label"></div></div>
+        <div class="pillar"><div class="pillar-key">月柱</div><div class="pillar-ten" id="js-m-ten"></div><div class="pillar-chi" id="js-m-chi"></div><div class="pillar-label" id="js-m-label"></div></div>
+        <div class="pillar"><div class="pillar-key">日柱</div><div class="pillar-ten" id="js-d-ten"></div><div class="pillar-chi" id="js-d-chi"></div><div class="pillar-label" id="js-d-label"></div></div>
+        <div class="pillar"><div class="pillar-key">時柱</div><div class="pillar-ten" id="js-h-ten"></div><div class="pillar-chi" id="js-h-chi"></div><div class="pillar-label" id="js-h-label"></div></div>
       </div>
     </div>
 
-    <!-- ⑥ 感情表現バナー（新規追加） -->
+    <!-- 感情表現バナー -->
     <div class="destiny-banner">
       <div class="destiny-label">✦ YOUR DESTINY MESSAGE ✦</div>
       <div class="destiny-text" id="js-destiny-msg">あなたは〇〇の運命を持って生まれてきました</div>
@@ -271,89 +229,43 @@ select.form-input option{background:#0f1628;}
       <div class="trait-text" id="js-trait"></div>
     </div>
 
-    <!-- ② 未来予測バナー（新規追加） -->
-    <div class="future-banner">
-      <div class="future-label">✦ YOUR LIFE TIMELINE ✦</div>
-      <div style="font-size:14px;color:rgba(240,234,220,0.8);margin-bottom:14px;">四柱推命が示す、あなたの人生の流れ</div>
-      <div class="future-items">
-        <div class="future-item">
-          <div class="future-item-icon">🌊</div>
-          <div class="future-item-text">人生の転機<br><span style="color:rgba(201,168,76,0.6);font-size:10px;">有料で詳しく見る</span></div>
-        </div>
-        <div class="future-item">
-          <div class="future-item-icon">💕</div>
-          <div class="future-item-text">恋愛のピーク<br><span style="color:rgba(201,168,76,0.6);font-size:10px;">有料で詳しく見る</span></div>
-        </div>
-        <div class="future-item">
-          <div class="future-item-icon">💰</div>
-          <div class="future-item-text">お金の流れ<br><span style="color:rgba(201,168,76,0.6);font-size:10px;">有料で詳しく見る</span></div>
-        </div>
+    <!-- ★ 手相ナッジ -->
+    <div class="teso-nudge">
+      <div class="teso-nudge-title">🤲 より詳しく知りたい方へ</div>
+      <div class="teso-nudge-body">
+        この占いは"今の流れ"を示しますが、<br/>
+        あなたの本質や人生の流れは手相にも表れます。<br/>
+        無料手相診断では、左手と右手から<br/>
+        本来の自分と今の状態を読み解きます。
       </div>
-      <!-- ③ CTA文言変更「人生の転機を知る」 -->
-      <a href="https://buy.stripe.com/00w14g2j46C66oBcFl33W04" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#8a6a20,var(--gold));border-radius:8px;color:var(--navy);font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:1px;padding:13px 28px;text-decoration:none;">✦ 人生の転機を知る（¥500）</a>
-    </div>
-
-    <!-- ④ 有料：人生の転機と大運（新・明示） -->
-    <div class="premium-block">
-      <div class="premium-header">✦ 人生の転機・大運の詳細鑑定 <span class="premium-badge">PREMIUM</span></div>
-      <div class="premium-preview">
-        <p class="preview-text">10年ごとに訪れる大運の流れと今年・来年の年運を詳しく解説します。あなたの人生の転換期となる時期と、その時にどう動くべきかを具体的にお伝えします。特にこれからの5年で何が起きるかについて...</p>
-        <div class="premium-overlay"><a href="https://buy.stripe.com/00w14g2j46C66oBcFl33W04" target="_blank" class="unlock-btn">✦ 人生の転機を知る（¥500）</a></div>
-      </div>
-    </div>
-
-    <!-- ④ 有料：結婚のタイミング（新） -->
-    <div class="premium-block">
-      <div class="premium-header">✦ 結婚のタイミング・成功時期 <span class="premium-badge">PREMIUM</span></div>
-      <div class="premium-preview">
-        <p class="preview-text">四柱推命が示す結婚に最も適した年齢・時期と、プロポーズに向いた干支の年をお伝えします。また事業・仕事で成功が訪れる具体的な時期と、その準備として今すべきことを詳しく解説します...</p>
-        <div class="premium-overlay"><a href="https://buy.stripe.com/00w14g2j46C66oBcFl33W04" target="_blank" class="unlock-btn">✦ 人生の転機を知る（¥500）</a></div>
-      </div>
-    </div>
-
-    <!-- ④ 有料：転職タイミング・金運（新） -->
-    <div class="premium-block">
-      <div class="premium-header">✦ 転職・独立の最適タイミングと金運 <span class="premium-badge">PREMIUM</span></div>
-      <div class="premium-preview">
-        <p class="preview-text">あなたの命式が示す転職・独立に最適な年齢と時期、絶対に動いてはいけない時期をお伝えします。また金運の流れと、お金が最も入りやすい時期・注意すべき時期を具体的な月レベルで解説します...</p>
-        <div class="premium-overlay"><a href="https://buy.stripe.com/00w14g2j46C66oBcFl33W04" target="_blank" class="unlock-btn">✦ 人生の転機を知る（¥500）</a></div>
-      </div>
-    </div>
-
-    <!-- 下部CTA（強め）：2択 + ¥1,980 -->
-    <div style="background:linear-gradient(135deg,rgba(26,32,64,0.95),rgba(15,22,40,0.98));border:1px solid rgba(201,168,76,0.35);border-radius:16px;padding:24px;margin-bottom:20px;text-align:center;">
-      <div style="font-family:'Cinzel',serif;font-size:12px;color:var(--gold);letter-spacing:3px;margin-bottom:16px;">✦ あなたの人生の転機を知る ✦</div>
-      <div class="two-cta">
-        <!-- ③ CTA文言変更 -->
-        <a href="https://buy.stripe.com/00w14g2j46C66oBcFl33W04" target="_blank" class="cta-pay">
-          <div style="font-size:9px;color:rgba(201,168,76,0.7);letter-spacing:2px;margin-bottom:4px;">即・結果表示</div>
-          <div style="font-size:12px;color:var(--white);font-weight:600;margin-bottom:6px;">人生の転機を知る</div>
-          <div style="font-family:'Cinzel',serif;font-size:20px;color:var(--gold);">¥500</div>
-          <div style="margin-top:8px;background:linear-gradient(135deg,#8a6a20,var(--gold));color:var(--navy);font-size:11px;font-weight:700;border-radius:8px;padding:6px 12px;">今すぐ鑑定する</div>
-        </a>
-        <!-- ④ LINE はサブ -->
-        <a href="https://lin.ee/XHDFrA8" target="_blank" class="cta-line">
-          <div style="font-size:9px;color:rgba(240,234,220,0.4);letter-spacing:2px;margin-bottom:4px;">無料・後追い</div>
-          <div style="font-size:12px;color:rgba(240,234,220,0.7);margin-bottom:6px;">じっくり知りたい方へ</div>
-          <div style="font-family:'Cinzel',serif;font-size:20px;color:#7ac4a0;">¥0</div>
-          <div style="margin-top:8px;background:linear-gradient(135deg,#1a7a3c,#2a8a50);color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:6px 12px;">💬 無料で受け取る</div>
-        </a>
-      </div>
-      <!-- ⑤ ¥1,980直課金（LINE削除） -->
-      <a href="https://buy.stripe.com/14A8wIbTEf8C9ANfRx33W03" target="_blank" style="display:block;margin-top:10px;background:linear-gradient(135deg,rgba(100,60,140,0.2),rgba(60,30,80,0.15));border:1px solid rgba(155,89,182,0.35);border-radius:12px;padding:14px 16px;text-decoration:none;text-align:center;transition:all 0.3s;">
-        <div style="font-size:10px;color:#c4a8f0;letter-spacing:2px;margin-bottom:3px;">3テーマ詳細鑑定</div>
-        <div style="font-size:13px;color:var(--white);font-weight:500;">恋愛・仕事・金運をまとめて（¥1,980）</div>
-        <div style="font-size:11px;color:rgba(240,234,220,0.4);margin-top:3px;">即時表示 · PDFダウンロード付き</div>
+      <a href="https://lin.ee/XHDFrA8" class="teso-nudge-btn" target="_blank" rel="noopener">
+        💬 LINEで無料手相診断を受ける
       </a>
     </div>
 
-    <!-- AI総合鑑定（¥3,980・直リンク） -->
+    <!-- LINE導線 -->
+    <div class="line-block">
+      <div class="line-block-title">
+        <strong>🎁 LINE登録で特典を受け取る</strong>
+        開運情報・限定占いをLINEでお届けします
+      </div>
+      <a href="https://lin.ee/XHDFrA8" class="line-btn" target="_blank" rel="noopener">
+        💬 LINEで登録する（無料）
+      </a>
+    </div>
+
+    <!-- ★ AI総合鑑定（統一文言） -->
     <div class="bundle">
-      <div class="bundle-title">✦ AI総合鑑定 ✦</div>
-      <p class="bundle-desc">ホロスコープ ＋ 四柱推命 ＋ タロット3枚 ＋ 数秘術<br>東洋と西洋の叡智を融合した完全鑑定</p>
+      <div class="bundle-label">✦ Premium · AI完全解析 ✦</div>
+      <div class="bundle-title">AI総合鑑定（手相＋複数占術）</div>
+      <div class="bundle-desc">
+        手相・タロット・数秘術・ホロスコープなどを組み合わせ、<br/>
+        恋愛・仕事・金運・人生の流れを総合的に読み解きます
+      </div>
+      <div class="bundle-price-orig">通常¥4,980相当</div>
       <div class="bundle-price">¥3,980</div>
-      <div class="bundle-price-sub">即時表示 · PDFダウンロード付き · 🔒 安全な決済</div>
-      <a href="https://twinkle-lab.jp/star/sogo" class="bundle-btn">✦ AI総合鑑定を受ける ✦</a>
+      <div class="bundle-price-sub">鑑定結果はLINEでお届け · PDF送付</div>
+      <a href="https://twinkle-lab.jp/star/sogo" class="bundle-btn">✦ AI総合鑑定を申し込む ✦</a>
     </div>
 
     <!-- 回遊導線 -->
@@ -386,13 +298,6 @@ select.form-input option{background:#0f1628;}
       </div>
     </div>
 
-    <!-- ① LINE導線（最下部に移動） -->
-    <div class="line-section">
-      <div style="font-size:12px;color:rgba(240,234,220,0.5);margin-bottom:8px;">🎁 無料特典 · 毎月限定イベント配信</div>
-      <div style="font-size:14px;color:var(--white);font-weight:500;margin-bottom:12px;">LINEに登録すると毎月の特別占いを無料でお届けします</div>
-      <a href="https://lin.ee/XHDFrA8" target="_blank" style="display:inline-block;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.35);border-radius:8px;color:var(--gold2);font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;padding:10px 24px;text-decoration:none;">💬 無料で登録する（LINE）</a>
-    </div>
-
     <button class="retry-btn" id="js-retry">✦ もう一度鑑定する ✦</button>
 
   </div>
@@ -423,46 +328,16 @@ var JIKKAN_GOGYOU = ['木','木','火','火','土','土','金','金','水','水'
 var JUNISHI_GOGYOU = ['水','土','木','木','土','火','火','土','金','金','土','水'];
 
 var NISSHU_DATA = {
-  '甲':{name:'甲木（こうもく）',element:'木の陽気・大樹の如く',
-    destinyMsg:'あなたは「天高く伸びる大樹の運命」を持って生まれてきました。リーダーとして人々を導く使命があります。',
-    msg:'あなたの日干は「甲」。真っ直ぐに天へと伸びる大樹のエネルギーを持っています。強い向上心と正義感、リーダーシップが天性の才能です。一度決めた目標に向かって真っ直ぐに進む力は誰にも負けません。\n\n人の上に立つことを天命とされており、周囲を引っ張るパワーがあります。ただし融通が利かない頑固さが出ることも。柔軟さを身につけることで才能が最大限に開花します。誠実で正直な性格は多くの人から信頼され、長期的に安定した人間関係を築けます。',
-    traits:['強いリーダーシップ','高い向上心と正義感','誠実で真っ直ぐな性格','目標達成への強い意志']},
-  '乙':{name:'乙木（おつもく）',element:'木の陰気・花草の如く',
-    destinyMsg:'あなたは「風にしなやかに揺れる花の運命」を持って生まれてきました。柔軟さと美しさで人々を惹きつける使命があります。',
-    msg:'あなたの日干は「乙」。しなやかに風に揺れる草花のエネルギーを持っています。柔軟性と適応力が高く、どんな環境にも馴染める社交的な才能があります。\n\n見た目は柔らかくても内側は強く、粘り強さで困難を乗り越えます。美的センスと芸術的才能に恵まれており、人を喜ばせることが得意です。繊細な感受性で人の気持ちを敏感に読み取り、場の空気を和ませる力があります。人脈を通じて大きなチャンスが訪れやすいタイプです。',
-    traits:['高い適応力と柔軟性','優れた美的センス','繊細な感受性','人脈を活かす才能']},
-  '丙':{name:'丙火（へいか）',element:'火の陽気・太陽の如く',
-    destinyMsg:'あなたは「万物を照らす太陽の運命」を持って生まれてきました。明るさと情熱で周囲を輝かせる使命があります。',
-    msg:'あなたの日干は「丙」。万物を照らす太陽のように明るく温かいエネルギーを持っています。誰とでも打ち解けられる社交性と、その場を明るくする天性の魅力があります。\n\n正直で裏表がなく、人から愛される純粋な性格です。行動力があり、思い立ったらすぐに動く積極性が成功を引き寄せます。多くの人を惹きつけるカリスマ性があり、表舞台で活躍することに向いています。熱しやすく冷めやすい面があるため、継続力を意識することが大切です。',
-    traits:['太陽のような明るさ','卓越した社交性','行動力と積極性','人を惹きつけるカリスマ']},
-  '丁':{name:'丁火（ていか）',element:'火の陰気・灯火の如く',
-    destinyMsg:'あなたは「暗闇を静かに照らすろうそくの運命」を持って生まれてきました。深い知性と温かさで人々を導く使命があります。',
-    msg:'あなたの日干は「丁」。暗闇を静かに照らすろうそくの炎のように、繊細で深い知性と温かさを持っています。表面は穏やかでも内側に強い情熱と信念を秘めています。\n\n集中力が高く、一つのことを深く掘り下げる才能があります。芸術・文化・精神的な分野で特に才能を発揮します。思いやり深く、困っている人を放っておけない優しい性格です。特定の人との深い絆を大切にし、長く続く信頼関係を築く力があります。',
-    traits:['深い集中力と知性','繊細で豊かな感受性','強い内なる情熱','深い人間関係を築く力']},
-  '戊':{name:'戊土（ぼど）',element:'土の陽気・大山の如く',
-    destinyMsg:'あなたは「どっしりとした大山の運命」を持って生まれてきました。揺るぎない安定感と包容力で周囲を支える使命があります。',
-    msg:'あなたの日干は「戊」。どっしりとした大山のように安定感と包容力があります。信頼性が高く、周囲から頼られる存在です。揺るぎない安定感が最大の強みです。\n\n責任感が強く、任された仕事を最後までやり遂げる粘り強さがあります。広い視野で物事を見渡し、長期的な視点で計画を立てる才能があります。感情を表に出すことは少ないですが、内側に深い愛情と思いやりを持っています。多くの人の支えとなる大きな器を持っています。',
-    traits:['揺るぎない安定感','高い責任感と誠実さ','広い視野と包容力','長期的な計画力']},
-  '己':{name:'己土（きど）',element:'土の陰気・田畑の如く',
-    destinyMsg:'あなたは「豊かな田畑の運命」を持って生まれてきました。周囲を育み実らせる細やかな愛情で多くの人を支える使命があります。',
-    msg:'あなたの日干は「己」。豊かな田畑のように、周囲を育み実らせる力を持っています。細やかな気配りと面倒見の良さで、多くの人から慕われます。\n\n勤勉で着実に努力を積み重ねる姿勢が信頼を生みます。柔軟な思考と協調性が高く、チームの中でなくてはならない存在になります。物事を深く考えてから行動する慎重さも持ち合わせています。地道な積み重ねが大きな実りとなる、堅実な成功を手にするタイプです。',
-    traits:['細やかな気配りと思いやり','勤勉で着実な努力','高い協調性','慎重で堅実な判断力']},
-  '庚':{name:'庚金（こうきん）',element:'金の陽気・刀剣の如く',
-    destinyMsg:'あなたは「鋭く磨かれた刀剣の運命」を持って生まれてきました。明快な判断力と強い意志で真実を切り拓く使命があります。',
-    msg:'あなたの日干は「庚」。鋭く磨かれた刀剣のような、明快さと潔さを持っています。判断力が鋭く、白黒はっきりつける明確さが強みです。\n\n強い意志と実行力で、困難にも正面から立ち向かいます。正義感が強く、不正や曖昧さを嫌う真っ直ぐな性格です。競争心が高く、目標に向かって妥協しない精神力があります。時に厳しすぎる面があるため、優しさと柔軟性を加えることで人間関係がさらに豊かになります。',
-    traits:['鋭い判断力と決断力','強い意志と実行力','明快で正義感が強い','高い競争心と精神力']},
-  '辛':{name:'辛金（しんきん）',element:'金の陰気・宝石の如く',
-    destinyMsg:'あなたは「磨かれた宝石の運命」を持って生まれてきました。洗練された美意識と完璧さで世界を輝かせる使命があります。',
-    msg:'あなたの日干は「辛」。磨かれた宝石のように、洗練された美意識と繊細さを持っています。美的センスが高く、細部まで丁寧に仕上げる完璧主義者です。\n\n鋭い観察眼と分析力があり、問題の本質を見抜く力があります。礼儀正しく品位があり、周囲から一目置かれる存在です。内向きな傾向があるため、自分の才能を積極的に表現することで大きな成果が生まれます。繊細な感受性が芸術・美容・デザイン分野での才能を開花させます。',
-    traits:['洗練された美意識','鋭い観察眼と分析力','完璧を追求する丁寧さ','礼儀と品位の高さ']},
-  '壬':{name:'壬水（じんすい）',element:'水の陽気・大海の如く',
-    destinyMsg:'あなたは「広大な大海の運命」を持って生まれてきました。深い知性と広い包容力で多様な人々をつなぐ使命があります。',
-    msg:'あなたの日干は「壬」。広大な大海のように、深い知性と広い心を持っています。頭の回転が速く、多くの情報を処理する知的な才能があります。\n\n大きな視野で物事を見渡し、斬新なアイデアを生み出す創造力があります。自由を愛し、型にはまらない独自の発想が強みです。社交的で人の話をよく聞き、多様な人々と関わる力があります。感情の起伏が大きいことがあるため、内なる安定を意識することが大切です。',
-    traits:['深い知性と洞察力','広大な包容力','斬新な創造力','優れた社交性']},
-  '癸':{name:'癸水（きすい）',element:'水の陰気・雨露の如く',
-    destinyMsg:'あなたは「静かに大地を潤す雨露の運命」を持って生まれてきました。繊細な感受性と深い共感力で人々の心を癒す使命があります。',
-    msg:'あなたの日干は「癸」。静かに大地を潤す雨露のように、繊細で深い感受性と知性を持っています。直感力が高く、目に見えないものを感じ取る霊的な感性があります。\n\n思慮深く、物事を深く考えてから行動する慎重さがあります。芸術・音楽・文学など感性を活かす分野で特に才能を発揮します。思いやりが深く、人の痛みを自分のことのように感じる共感力があります。神秘的な魅力があり、多くの人を惹きつける不思議な存在感を放っています。',
-    traits:['鋭い直感と霊的感性','深い思慮と慎重さ','豊かな芸術的才能','深い共感力と思いやり']},
+  '甲':{name:'甲木（こうもく）',element:'木の陽気・大樹の如く',destinyMsg:'あなたは「天高く伸びる大樹の運命」を持って生まれてきました。リーダーとして人々を導く使命があります。',msg:'あなたの日干は「甲」。真っ直ぐに天へと伸びる大樹のエネルギーを持っています。強い向上心と正義感、リーダーシップが天性の才能です。一度決めた目標に向かって真っ直ぐに進む力は誰にも負けません。\n\n人の上に立つことを天命とされており、周囲を引っ張るパワーがあります。ただし融通が利かない頑固さが出ることも。柔軟さを身につけることで才能が最大限に開花します。誠実で正直な性格は多くの人から信頼され、長期的に安定した人間関係を築けます。',traits:['強いリーダーシップ','高い向上心と正義感','誠実で真っ直ぐな性格','目標達成への強い意志']},
+  '乙':{name:'乙木（おつもく）',element:'木の陰気・花草の如く',destinyMsg:'あなたは「風にしなやかに揺れる花の運命」を持って生まれてきました。柔軟さと美しさで人々を惹きつける使命があります。',msg:'あなたの日干は「乙」。しなやかに風に揺れる草花のエネルギーを持っています。柔軟性と適応力が高く、どんな環境にも馴染める社交的な才能があります。\n\n見た目は柔らかくても内側は強く、粘り強さで困難を乗り越えます。美的センスと芸術的才能に恵まれており、人を喜ばせることが得意です。繊細な感受性で人の気持ちを敏感に読み取り、場の空気を和ませる力があります。',traits:['高い適応力と柔軟性','優れた美的センス','繊細な感受性','人脈を活かす才能']},
+  '丙':{name:'丙火（へいか）',element:'火の陽気・太陽の如く',destinyMsg:'あなたは「万物を照らす太陽の運命」を持って生まれてきました。明るさと情熱で周囲を輝かせる使命があります。',msg:'あなたの日干は「丙」。万物を照らす太陽のように明るく温かいエネルギーを持っています。誰とでも打ち解けられる社交性と、その場を明るくする天性の魅力があります。\n\n正直で裏表がなく、人から愛される純粋な性格です。行動力があり、思い立ったらすぐに動く積極性が成功を引き寄せます。多くの人を惹きつけるカリスマ性があり、表舞台で活躍することに向いています。',traits:['太陽のような明るさ','卓越した社交性','行動力と積極性','人を惹きつけるカリスマ']},
+  '丁':{name:'丁火（ていか）',element:'火の陰気・灯火の如く',destinyMsg:'あなたは「暗闇を静かに照らすろうそくの運命」を持って生まれてきました。深い知性と温かさで人々を導く使命があります。',msg:'あなたの日干は「丁」。暗闇を静かに照らすろうそくの炎のように、繊細で深い知性と温かさを持っています。表面は穏やかでも内側に強い情熱と信念を秘めています。\n\n集中力が高く、一つのことを深く掘り下げる才能があります。芸術・文化・精神的な分野で特に才能を発揮します。思いやり深く、困っている人を放っておけない優しい性格です。',traits:['深い集中力と知性','繊細で豊かな感受性','強い内なる情熱','深い人間関係を築く力']},
+  '戊':{name:'戊土（ぼど）',element:'土の陽気・大山の如く',destinyMsg:'あなたは「どっしりとした大山の運命」を持って生まれてきました。揺るぎない安定感と包容力で周囲を支える使命があります。',msg:'あなたの日干は「戊」。どっしりとした大山のように安定感と包容力があります。信頼性が高く、周囲から頼られる存在です。\n\n責任感が強く、任された仕事を最後までやり遂げる粘り強さがあります。広い視野で物事を見渡し、長期的な視点で計画を立てる才能があります。感情を表に出すことは少ないですが、内側に深い愛情と思いやりを持っています。',traits:['揺るぎない安定感','高い責任感と誠実さ','広い視野と包容力','長期的な計画力']},
+  '己':{name:'己土（きど）',element:'土の陰気・田畑の如く',destinyMsg:'あなたは「豊かな田畑の運命」を持って生まれてきました。周囲を育み実らせる細やかな愛情で多くの人を支える使命があります。',msg:'あなたの日干は「己」。豊かな田畑のように、周囲を育み実らせる力を持っています。細やかな気配りと面倒見の良さで、多くの人から慕われます。\n\n勤勉で着実に努力を積み重ねる姿勢が信頼を生みます。柔軟な思考と協調性が高く、チームの中でなくてはならない存在になります。',traits:['細やかな気配りと思いやり','勤勉で着実な努力','高い協調性','慎重で堅実な判断力']},
+  '庚':{name:'庚金（こうきん）',element:'金の陽気・刀剣の如く',destinyMsg:'あなたは「鋭く磨かれた刀剣の運命」を持って生まれてきました。明快な判断力と強い意志で真実を切り拓く使命があります。',msg:'あなたの日干は「庚」。鋭く磨かれた刀剣のような、明快さと潔さを持っています。判断力が鋭く、白黒はっきりつける明確さが強みです。\n\n強い意志と実行力で、困難にも正面から立ち向かいます。正義感が強く、不正や曖昧さを嫌う真っ直ぐな性格です。競争心が高く、目標に向かって妥協しない精神力があります。',traits:['鋭い判断力と決断力','強い意志と実行力','明快で正義感が強い','高い競争心と精神力']},
+  '辛':{name:'辛金（しんきん）',element:'金の陰気・宝石の如く',destinyMsg:'あなたは「磨かれた宝石の運命」を持って生まれてきました。洗練された美意識と完璧さで世界を輝かせる使命があります。',msg:'あなたの日干は「辛」。磨かれた宝石のように、洗練された美意識と繊細さを持っています。美的センスが高く、細部まで丁寧に仕上げる完璧主義者です。\n\n鋭い観察眼と分析力があり、問題の本質を見抜く力があります。礼儀正しく品位があり、周囲から一目置かれる存在です。',traits:['洗練された美意識','鋭い観察眼と分析力','完璧を追求する丁寧さ','礼儀と品位の高さ']},
+  '壬':{name:'壬水（じんすい）',element:'水の陽気・大海の如く',destinyMsg:'あなたは「広大な大海の運命」を持って生まれてきました。深い知性と広い包容力で多様な人々をつなぐ使命があります。',msg:'あなたの日干は「壬」。広大な大海のように、深い知性と広い心を持っています。頭の回転が速く、多くの情報を処理する知的な才能があります。\n\n大きな視野で物事を見渡し、斬新なアイデアを生み出す創造力があります。自由を愛し、型にはまらない独自の発想が強みです。',traits:['深い知性と洞察力','広大な包容力','斬新な創造力','優れた社交性']},
+  '癸':{name:'癸水（きすい）',element:'水の陰気・雨露の如く',destinyMsg:'あなたは「静かに大地を潤す雨露の運命」を持って生まれてきました。繊細な感受性と深い共感力で人々の心を癒す使命があります。',msg:'あなたの日干は「癸」。静かに大地を潤す雨露のように、繊細で深い感受性と知性を持っています。直感力が高く、目に見えないものを感じ取る霊的な感性があります。\n\n思慮深く、物事を深く考えてから行動する慎重さがあります。芸術・音楽・文学など感性を活かす分野で特に才能を発揮します。',traits:['鋭い直感と霊的感性','深い思慮と慎重さ','豊かな芸術的才能','深い共感力と思いやり']},
 };
 
 function getKanshi(year, month, day) {
@@ -530,8 +405,6 @@ document.getElementById('js-btn').addEventListener('click', function() {
 
     document.getElementById('js-nisshu').textContent = '日干：' + nisshuKey + '（' + nisshuData.name + '）';
     document.getElementById('js-element').textContent = nisshuData.element;
-
-    // ⑥ 感情表現バナー
     document.getElementById('js-destiny-msg').textContent = nisshuData.destinyMsg;
 
     document.getElementById('js-y-ten').textContent = JIKKAN[kanshi.year.ten];
@@ -565,7 +438,6 @@ document.getElementById('js-btn').addEventListener('click', function() {
     document.getElementById('js-water-bar').style.width = gogyou.water + '%';
     document.getElementById('js-water-pct').textContent = gogyou.water + '%';
 
-    // 性格メッセージ（全文表示）
     document.getElementById('js-msg').innerHTML = nisshuData.msg.replace(/\n/g, '<br>');
 
     var tagsHtml = '';
@@ -578,7 +450,7 @@ document.getElementById('js-btn').addEventListener('click', function() {
     if (gogyou.fire > domVal) { dominant = 'fire'; domVal = gogyou.fire; }
     if (gogyou.earth > domVal) { dominant = 'earth'; domVal = gogyou.earth; }
     if (gogyou.metal > domVal) { dominant = 'metal'; domVal = gogyou.metal; }
-    if (gogyou.water > domVal) { dominant = 'water'; domVal = gogyou.water; }
+    if (gogyou.water > domVal) { dominant = 'water'; }
 
     var gogyouMsgs = {
       wood:'あなたの命式には木の気が強く流れています。木のように上へ上へと伸びていく成長志向と、新しいことへの挑戦力が際立っています。創造力と行動力を活かして、積極的に物事を推進していくことで運気が高まります。',
@@ -601,15 +473,5 @@ document.getElementById('js-retry').addEventListener('click', function() {
   window.scrollTo(0, 0);
 });
 </script>
-
-<!-- 固定バナー：¥500直課金に変更 -->
-<div style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#1a0a20,#0a0e1a);border-top:1px solid rgba(201,168,76,0.4);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 20px rgba(0,0,0,0.4);">
-  <div style="flex:1;">
-    <div style="font-size:11px;color:rgba(240,234,220,0.5);letter-spacing:1px;margin-bottom:2px;">🔮 即・結果表示</div>
-    <div style="font-size:13px;color:#f0eadc;font-weight:500;line-height:1.4;">人生の転機を知る（¥500）</div>
-  </div>
-  <a href="https://buy.stripe.com/00w14g2j46C66oBcFl33W04" target="_blank" style="background:linear-gradient(135deg,#8a6a20,#c9a84c,#8a6a20);background-size:200% 100%;border:none;border-radius:8px;color:#0a0e1a;font-family:Cinzel,serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:12px 20px;text-decoration:none;white-space:nowrap;flex-shrink:0;">今すぐ鑑定する →</a>
-</div>
-<div style="height:70px;"></div>
 </body>
 </html>
